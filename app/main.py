@@ -7,8 +7,9 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app import __version__
+from app.api import files, health, llm
 from app.config import get_settings
-from app.schemas import HealthResponse
+from app.errors import register_error_handlers
 from app.utils.logging import configure_logging
 
 logger = logging.getLogger(__name__)
@@ -26,21 +27,10 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 def create_app() -> FastAPI:
     settings = get_settings()
-    application = FastAPI(
-        title=settings.app_name,
-        version=__version__,
-        lifespan=lifespan,
-    )
-
-    @application.get("/health", response_model=HealthResponse, tags=["system"])
-    def health() -> HealthResponse:
-        return HealthResponse(
-            status="ok",
-            app_name=settings.app_name,
-            version=__version__,
-            environment=settings.environment,
-        )
-
+    application = FastAPI(title=settings.app_name, version=__version__, lifespan=lifespan)
+    register_error_handlers(application)
+    for router in (health.router, llm.router, files.router):
+        application.include_router(router)
     return application
 
 

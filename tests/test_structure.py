@@ -8,6 +8,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 
 SUBPACKAGES = [
+    "app.api",
     "app.agents",
     "app.nodes",
     "app.tools",

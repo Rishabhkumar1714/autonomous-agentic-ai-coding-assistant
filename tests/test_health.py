@@ -23,6 +23,8 @@ def test_startup_creates_data_directories():
         assert settings.output_dir.is_dir()
 
 
-def test_unknown_route_returns_404():
+def test_unknown_route_returns_structured_404():
     with TestClient(create_app()) as client:
-        assert client.get("/does-not-exist").status_code == 404
+        response = client.get("/does-not-exist")
+    assert response.status_code == 404
+    assert response.json()["error"]["code"] == "not_found"

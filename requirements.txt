@@ -1,9 +1,13 @@
-# Runtime dependencies (Phase 1). Versions verified by installing and running the test-suite.
+# Runtime dependencies. Versions verified by installing and running the test-suite.
 fastapi==0.165.2
 uvicorn[standard]==0.55.0
+python-multipart==0.0.34
 pydantic==2.14.4
 pydantic-settings==2.16.4
 python-dotenv==1.2.4
 pandas==3.1.2
 numpy==2.5.5
 openpyxl==3.1.5
+langchain-core==1.9.1
+langchain-ollama==1.2.0
+ollama==0.6.5

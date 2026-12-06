@@ -10,6 +10,7 @@ def test_defaults_match_project_spec(monkeypatch):
     assert settings.max_attempts == 3
     assert settings.ollama_model == "llama3.1:8b"
     assert settings.llm_temperature == 0.0
+    assert settings.llm_timeout_seconds == 120
 
 
 def test_env_override(monkeypatch):

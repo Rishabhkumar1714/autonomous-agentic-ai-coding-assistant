@@ -33,6 +33,7 @@ class Settings(BaseSettings):
     # 8 GB RAM laptop? Switch to a smaller model, e.g. llama3.2:3b
     ollama_model: str = "llama3.1:8b"
     llm_temperature: float = Field(default=0.0, ge=0.0, le=2.0)
+    llm_timeout_seconds: int = Field(default=120, ge=5, le=600)
 
     # --- agent loop limits (used from Phase 4 onward) ---
     max_attempts: int = Field(default=3, ge=1, le=10)
