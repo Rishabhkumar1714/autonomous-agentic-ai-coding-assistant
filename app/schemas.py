@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class HealthResponse(BaseModel):
@@ -39,3 +39,38 @@ class UploadResponse(BaseModel):
     rows: int
     columns: int
     column_names: list[str]
+
+
+class ColumnProfile(BaseModel):
+    name: str
+    dtype: str
+    missing_count: int
+    missing_pct: float
+    unique_count: int
+    sample_values: list[str]
+
+
+class DatasetProfile(BaseModel):
+    row_count: int
+    column_count: int
+    duplicate_rows: int
+    total_missing: int
+    columns: list[ColumnProfile]
+    columns_truncated: bool = False
+    warnings: list[str]
+
+
+class AskRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=500)
+
+
+class ToolCallRecord(BaseModel):
+    name: str
+    args: dict[str, Any]
+
+
+class AskResponse(BaseModel):
+    answer: str | None
+    tool_calls: list[ToolCallRecord]
+    rounds: int
+    truncated: bool

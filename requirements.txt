@@ -11,3 +11,4 @@ openpyxl==3.1.5
 langchain-core==1.9.1
 langchain-ollama==1.2.0
 ollama==0.6.5
+langgraph==1.2.25

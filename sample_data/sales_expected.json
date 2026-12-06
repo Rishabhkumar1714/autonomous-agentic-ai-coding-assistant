@@ -1,0 +1,30 @@
+{
+  "description": "Hand-derived expected results for sales_raw.csv under the business rules below. Tests recompute them independently with a reference implementation.",
+  "business_rules": {
+    "duplicates": "drop exact duplicate rows, keep the first",
+    "missing_quantity": "drop the row (quantity cannot be reliably imputed)",
+    "unit_price": "strip currency symbols and convert to a number",
+    "order_date": "parse mixed formats into real dates",
+    "revenue": "quantity * unit price"
+  },
+  "raw": {
+    "rows": 20,
+    "columns": 5,
+    "duplicate_rows": 3,
+    "missing_by_column": {"Order ID": 0, "Product": 0, "Quantity": 2, "Unit Price": 0, "Order Date": 0}
+  },
+  "cleaned": {
+    "rows": 15,
+    "total_revenue": 11460.0,
+    "top_product": "Phone",
+    "top_product_revenue": 3900.0,
+    "revenue_by_product": {
+      "Laptop": 3600.0,
+      "Phone": 3900.0,
+      "Headphones": 960.0,
+      "Monitor": 1800.0,
+      "Keyboard": 450.0,
+      "Mouse": 750.0
+    }
+  }
+}
