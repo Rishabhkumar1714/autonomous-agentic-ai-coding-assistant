@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Runtime data (uploads, outputs, checkpoints, logs)
+data/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# Any real datasets (only synthetic files in sample_data/ are allowed)
+*.xlsx
+*.xls
+*.csv
+!sample_data/*.csv
+!sample_data/*.xlsx
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
